@@ -391,9 +391,9 @@ async function fetchGamesCatalog() {
   els.gamesGrid.classList.add('hidden');
 
   try {
-    let res = await fetch('./games.json', { cache: 'no-store' });
+    let res = await fetch('./games.json', { cache: 'no-store', credentials: 'same-origin' });
     if (!res.ok) {
-      res = await fetch('/games.json', { cache: 'no-store' });
+      res = await fetch('/games.json', { cache: 'no-store', credentials: 'same-origin' });
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
