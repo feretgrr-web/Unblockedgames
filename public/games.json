@@ -48,5 +48,55 @@
     "description": "Dash, dodge, and battle rivals across fast-paced arenas in Dashot.io.",
     "thumbnail": "",
     "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://item-cdn.y8.com/lee/html5/dashot-y8-v2/2026-11-04-202806-ac172520a4dc/index.html?key=13959911&amp;ratio_tolerant=true&amp;value=286049\" src=\"https://item-cdn.y8.com/lee/html5/dashot-y8-v2/2026-11-04-202806-ac172520a4dc/index.html?key=13959911&amp;ratio_tolerant=true&amp;value=286049\"></iframe>"
+  },
+  {
+    "id": "master-chess",
+    "title": "Master Chess",
+    "category": "Strategy",
+    "controls": "Mouse / Touch",
+    "mode": "Board Strategy",
+    "description": "Play classic tactical chess matches with clean board visuals in Master Chess.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://storage.y8.com/y8-studio/html5/Gani/master_chess/?key=y8&amp;ratio_tolerant=true&amp;value=default\" src=\"https://storage.y8.com/y8-studio/html5/Gani/master_chess/?key=y8&amp;ratio_tolerant=true&amp;value=default\"></iframe>"
+  },
+  {
+    "id": "grand-vegas-crime",
+    "title": "Grand Vegas Crime",
+    "category": "Action",
+    "controls": "WASD, Mouse, Space",
+    "mode": "Open World",
+    "description": "Explore the neon streets, complete missions, and rule the city in Grand Vegas Crime.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://storage.y8.com/y8-studio/unity_webgl/gamosoftstudios/2025_1_GrandVegasCrime_24March_v3/?key=y8&amp;ratio_tolerant=true&amp;value=default\" src=\"https://storage.y8.com/y8-studio/unity_webgl/gamosoftstudios/2025_1_GrandVegasCrime_24March_v3/?key=y8&amp;ratio_tolerant=true&amp;value=default\"></iframe>"
+  },
+  {
+    "id": "valley-of-echoes",
+    "title": "Valley of Echoes",
+    "category": "Action",
+    "controls": "WASD, Mouse, Space",
+    "mode": "3D Adventure",
+    "description": "Explore mysterious terrain, overcome hazards, and climb the leaderboard in Valley of Echoes.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://item-cdn.y8.com/laskivres/html5/y8-unity-webgl-leaderboard/2026-11-20-022013-4e11a9a565c6/index.html?key=14027271&amp;ratio_tolerant=true&amp;value=294393\" src=\"https://item-cdn.y8.com/laskivres/html5/y8-unity-webgl-leaderboard/2026-11-20-022013-4e11a9a565c6/index.html?key=14027271&amp;ratio_tolerant=true&amp;value=294393\"></iframe>"
+  },
+  {
+    "id": "dirt-bike-stunts-3d",
+    "title": "Dirt Bike Stunts 3D",
+    "category": "Action",
+    "controls": "WASD / Arrows, Space",
+    "mode": "3D Stunts",
+    "description": "Hit ramps, pull mid-air flips, and conquer off-road obstacle courses in Dirt Bike Stunts 3D.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://storage.y8.com/y8-studio/unity_webgl/gamosoftstudios/DirtBikeStunts_2022_1/index.html?key=y8&amp;ratio_tolerant=true&amp;value=default\" src=\"https://storage.y8.com/y8-studio/unity_webgl/gamosoftstudios/DirtBikeStunts_2022_1/index.html?key=y8&amp;ratio_tolerant=true&amp;value=default\"></iframe>"
+  },
+  {
+    "id": "rivals-fps-online-shooter",
+    "title": "RIVALS FPS Online Shooter",
+    "category": "Action",
+    "controls": "WASD, Mouse, Space",
+    "mode": "Online FPS",
+    "description": "Compete in fast-paced multiplayer first-person shooter matches in RIVALS FPS Online Shooter.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://item-cdn.y8.com/Playgama/html5/rivals_fps_online_shooter/2026-10-01-084716-7dc0c95216ed/index.html?key=12407843&amp;ratio_tolerant=true&amp;value=272909\" src=\"https://item-cdn.y8.com/Playgama/html5/rivals_fps_online_shooter/2026-10-01-084716-7dc0c95216ed/index.html?key=12407843&amp;ratio_tolerant=true&amp;value=272909\"></iframe>"
   }
 ]
