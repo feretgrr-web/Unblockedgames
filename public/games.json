@@ -6,8 +6,8 @@
     "controls": "Arrow keys or WASD",
     "mode": "Single Player",
     "description": "Guide the segmented serpent across the grid, collect energy nodes to grow, and survive rising speeds.",
-    "thumbnail": "/src/assets/images/thumb_grid_snake_1796350926208.jpg",
-    "iframe": "<iframe src=\"/games/snake.html\" title=\"Grid Snake\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "thumbnail": "./src/assets/images/thumb_grid_snake_1796350926208.jpg",
+    "iframe": "<iframe src=\"./games/snake.html\" title=\"Grid Snake\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
   },
   {
     "id": "2048-fuse",
@@ -16,8 +16,8 @@
     "controls": "Arrow keys, WASD, or swipe",
     "mode": "Logic",
     "description": "Slide matching numbered tiles together to double their value and build up to the 2048 tile before the board locks.",
-    "thumbnail": "/src/assets/images/thumb_tile_fuse_1796350926767.jpg",
-    "iframe": "<iframe src=\"/games/2048.html\" title=\"2048 Fuse\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "thumbnail": "./src/assets/images/thumb_tile_fuse_1796350926767.jpg",
+    "iframe": "<iframe src=\"./games/2048.html\" title=\"2048 Fuse\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
   },
   {
     "id": "brick-breaker",
@@ -26,8 +26,8 @@
     "controls": "Mouse, A/D, or Left/Right arrows",
     "mode": "Reflex",
     "description": "Deflect the energy sphere off your paddle, chain multi-brick combos, and clear every ceramic wall across levels.",
-    "thumbnail": "/src/assets/images/thumb_brick_breaker_1796350926616.jpg",
-    "iframe": "<iframe src=\"/games/breakout.html\" title=\"Brick Breaker\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "thumbnail": "./src/assets/images/thumb_brick_breaker_1796350926616.jpg",
+    "iframe": "<iframe src=\"./games/breakout.html\" title=\"Brick Breaker\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
   },
   {
     "id": "minesweep-64",
@@ -36,8 +36,8 @@
     "controls": "Left click reveal, Right click flag",
     "mode": "Classic",
     "description": "Deduce hidden hazard cells from adjacent number clues, place tactical flags, and sweep the entire board.",
-    "thumbnail": "/src/assets/images/thumb_minesweep_tactical_1796350927820.jpg",
-    "iframe": "<iframe src=\"/games/minesweeper.html\" title=\"Minesweep 64\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "thumbnail": "./src/assets/images/thumb_minesweep_tactical_1796350927820.jpg",
+    "iframe": "<iframe src=\"./games/minesweeper.html\" title=\"Minesweep 64\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
   },
   {
     "id": "block-stack",
@@ -46,8 +46,8 @@
     "controls": "Arrows move/rotate, Space hard drop",
     "mode": "Endurance",
     "description": "Rotate and place falling polyomino blocks onto the matrix, clear full rows for multipliers, and manage the pace.",
-    "thumbnail": "/src/assets/images/thumb_block_stack_1796350926909.jpg",
-    "iframe": "<iframe src=\"/games/block-stack.html\" title=\"Block Stack\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "thumbnail": "./src/assets/images/thumb_block_stack_1796350926909.jpg",
+    "iframe": "<iframe src=\"./games/block-stack.html\" title=\"Block Stack\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
   },
   {
     "id": "asteroid-drift",
@@ -56,7 +56,7 @@
     "controls": "WASD/Arrows steer, Space fire",
     "mode": "Wave Survival",
     "description": "Pilot an agile starfighter through drifting asteroid fields, shatter incoming rocks, and survive escalating waves.",
-    "thumbnail": "/src/assets/images/thumb_asteroid_drift_1796350928872.jpg",
-    "iframe": "<iframe src=\"/games/asteroid-drift.html\" title=\"Asteroid Drift\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "thumbnail": "./src/assets/images/thumb_asteroid_drift_1796350928872.jpg",
+    "iframe": "<iframe src=\"./games/asteroid-drift.html\" title=\"Asteroid Drift\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
   }
 ]

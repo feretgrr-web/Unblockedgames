@@ -21,7 +21,14 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      if (window.location.pathname.endsWith('/index.html/')) {
+        window.location.replace(
+          window.location.pathname.slice(0, -11) + window.location.search + window.location.hash,
+        );
+      }
+    </script>
+    <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
     <header class="site-header">
@@ -91,7 +98,7 @@
             <div class="featured-media">
               <img
                 id="featuredThumb"
-                src="/src/assets/images/thumb_grid_snake_1796350926208.jpg"
+                src="./src/assets/images/thumb_grid_snake_1796350926208.jpg"
                 alt="Featured game cover"
                 referrerpolicy="no-referrer"
               />
@@ -216,6 +223,6 @@
       </div>
     </div>
 
-    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

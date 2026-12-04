@@ -85,7 +85,7 @@ function getAllGames() {
 function isSafeUrl(url) {
   if (!url || typeof url !== 'string') return false;
   const trimmed = url.trim();
-  if (trimmed.startsWith('/')) return true;
+  if (trimmed.startsWith('/') || trimmed.startsWith('./')) return true;
   try {
     const parsed = new URL(trimmed, window.location.origin);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
@@ -146,7 +146,7 @@ async function fetchGamesCatalog() {
   els.gamesGrid.classList.add('hidden');
 
   try {
-    const res = await fetch('/games.json', { cache: 'no-store' });
+    const res = await fetch('./games.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error('Invalid catalog format');
