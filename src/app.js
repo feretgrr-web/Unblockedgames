@@ -391,13 +391,24 @@ async function fetchGamesCatalog() {
   els.gamesGrid.classList.add('hidden');
 
   try {
-    let res = await fetch('./games.json', { cache: 'no-store', credentials: 'same-origin' });
-    if (!res.ok) {
-      res = await fetch('/games.json', { cache: 'no-store', credentials: 'same-origin' });
+    const candidates = ['./games.json', './public/games.json', '/games.json'];
+    let data = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: 'no-store', credentials: 'same-origin' });
+        if (!res.ok) continue;
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (ct.includes('text/html')) continue;
+        const parsed = await res.json();
+        if (Array.isArray(parsed)) {
+          data = parsed;
+          break;
+        }
+      } catch {
+        // Try next candidate path
+      }
     }
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (!Array.isArray(data)) throw new Error('Invalid catalog format');
+    if (!Array.isArray(data)) throw new Error('Could not load games.json');
     state.baseGames = data;
     els.loadingState.classList.add('hidden');
     els.gamesGrid.classList.remove('hidden');
