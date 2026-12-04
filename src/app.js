@@ -1,4 +1,8 @@
-// ArcadeVault — Vanilla JS catalog & iframe loader driven by /games.json
+// CyberVault OS — Cyberpunk desktop OS shell & JSON iframe game launcher
+
+function resolveThumbUrl(url) {
+  return url || '';
+}
 
 const CUSTOM_STORAGE_KEY = 'arcadevault_custom_games_v1';
 const SAVED_STORAGE_KEY = 'arcadevault_saved_ids_v1';
@@ -10,24 +14,35 @@ const state = {
   category: 'All',
   search: '',
   activeGame: null,
+  topZ: 20,
+  activeWindow: 'library',
+  windows: {
+    library: { open: true, minimized: false, maximized: true, label: 'Game Library' },
+    player: { open: false, minimized: false, maximized: true, label: 'Game Runner' },
+    json: { open: false, minimized: false, maximized: false, label: 'games.json' },
+  },
 };
 
 const els = {
+  windowsLayer: document.getElementById('windowsLayer'),
+  libraryWindow: document.getElementById('libraryWindow'),
   gamesGrid: document.getElementById('gamesGrid'),
   loadingState: document.getElementById('loadingState'),
   errorState: document.getElementById('errorState'),
   emptyState: document.getElementById('emptyState'),
+  emptyStateMessage: document.getElementById('emptyStateMessage'),
+  addFirstGameBtn: document.getElementById('addFirstGameBtn'),
   catalogCount: document.getElementById('catalogCount'),
   searchInput: document.getElementById('searchInput'),
   categoryTabs: document.getElementById('categoryTabs'),
   navCategoryLinks: document.querySelectorAll('[data-nav-category]'),
   randomGameBtn: document.getElementById('randomGameBtn'),
+  featuredCard: document.getElementById('featuredCard'),
   featuredThumb: document.getElementById('featuredThumb'),
   featuredMeta: document.getElementById('featuredMeta'),
   featuredTitle: document.getElementById('featuredTitle'),
   featuredDesc: document.getElementById('featuredDesc'),
   featuredPlayBtn: document.getElementById('featuredPlayBtn'),
-  heroSection: document.getElementById('heroSection'),
   playerSection: document.getElementById('playerSection'),
   playerTitle: document.getElementById('playerTitle'),
   playerSubtitle: document.getElementById('playerSubtitle'),
@@ -54,6 +69,20 @@ const els = {
   copyJsonBtn: document.getElementById('copyJsonBtn'),
   downloadJsonBtn: document.getElementById('downloadJsonBtn'),
   brandLink: document.getElementById('brandLink'),
+  shortcutLibraryBtn: document.getElementById('shortcutLibraryBtn'),
+  shortcutJsonBtn: document.getElementById('shortcutJsonBtn'),
+  desktopGameShortcuts: document.getElementById('desktopGameShortcuts'),
+  startMenuBtn: document.getElementById('startMenuBtn'),
+  startMenu: document.getElementById('startMenu'),
+  startMenuList: document.getElementById('startMenuList'),
+  taskbarWindows: document.getElementById('taskbarWindows'),
+  osClock: document.getElementById('osClock'),
+};
+
+const WINDOW_ELEMENTS = {
+  library: els.libraryWindow,
+  player: els.playerSection,
+  json: els.jsonModal,
 };
 
 function loadLocalPrefs() {
@@ -94,17 +123,13 @@ function isSafeUrl(url) {
   }
 }
 
-/**
- * Parses a stored iframe HTML string from games.json and builds a clean,
- * validated HTMLIFrameElement without injecting arbitrary HTML scripts.
- */
 function createIframeElementFromJson(iframeMarkup, fallbackTitle) {
   const parser = new DOMParser();
   const doc = parser.parseFromString(String(iframeMarkup || ''), 'text/html');
   const parsedFrame = doc.querySelector('iframe');
   if (!parsedFrame) return null;
 
-  const src = parsedFrame.getAttribute('src') || '';
+  const src = parsedFrame.getAttribute('src') || parsedFrame.getAttribute('data-src') || '';
   if (!isSafeUrl(src)) return null;
 
   const iframe = document.createElement('iframe');
@@ -112,7 +137,10 @@ function createIframeElementFromJson(iframeMarkup, fallbackTitle) {
   iframe.title = parsedFrame.getAttribute('title') || fallbackTitle || 'Game Frame';
   iframe.loading = parsedFrame.getAttribute('loading') || 'eager';
   iframe.setAttribute('allowfullscreen', '');
-  iframe.setAttribute('allow', parsedFrame.getAttribute('allow') || 'fullscreen');
+  const rawAllow = parsedFrame.getAttribute('allow') || 'fullscreen';
+  iframe.setAttribute('allow', rawAllow.includes('fullscreen') ? rawAllow : `${rawAllow}; fullscreen`);
+  const scrolling = parsedFrame.getAttribute('scrolling');
+  if (scrolling) iframe.setAttribute('scrolling', scrolling);
   iframe.setAttribute('referrerpolicy', 'no-referrer');
   return iframe;
 }
@@ -126,7 +154,7 @@ function normalizeIframeInput(rawInput, title) {
     const doc = parser.parseFromString(trimmed, 'text/html');
     const found = doc.querySelector('iframe');
     if (!found) return null;
-    const src = found.getAttribute('src') || '';
+    const src = found.getAttribute('src') || found.getAttribute('data-src') || '';
     if (!isSafeUrl(src)) return null;
     const safeTitle = (found.getAttribute('title') || title || 'Custom Game').replace(/"/g, '&quot;');
     return `<iframe src="${src}" title="${safeTitle}" loading="lazy" allow="fullscreen" allowfullscreen></iframe>`;
@@ -140,13 +168,233 @@ function normalizeIframeInput(rawInput, title) {
   return null;
 }
 
+/* OS Window Manager */
+function syncWindowElements() {
+  Object.entries(state.windows).forEach(([key, win]) => {
+    const el = WINDOW_ELEMENTS[key];
+    if (!el) return;
+    const visible = win.open && !win.minimized;
+    el.classList.toggle('hidden', !visible);
+    el.classList.toggle('active-window', state.activeWindow === key && visible);
+    el.classList.toggle('window-maximized', Boolean(win.maximized));
+    el.classList.toggle('window-floating', !win.maximized);
+  });
+  renderTaskbar();
+}
+
+function focusWindow(key) {
+  const win = state.windows[key];
+  const el = WINDOW_ELEMENTS[key];
+  if (!win || !el) return;
+  win.open = true;
+  win.minimized = false;
+  state.topZ += 1;
+  el.style.zIndex = String(state.topZ);
+  state.activeWindow = key;
+  syncWindowElements();
+}
+
+function minimizeWindow(key) {
+  const win = state.windows[key];
+  if (!win || !win.open) return;
+  win.minimized = true;
+  if (state.activeWindow === key) {
+    const fallback = Object.keys(state.windows).find(
+      (k) => k !== key && state.windows[k].open && !state.windows[k].minimized,
+    );
+    state.activeWindow = fallback || null;
+  }
+  syncWindowElements();
+}
+
+function toggleMaximizeWindow(key) {
+  const win = state.windows[key];
+  const el = WINDOW_ELEMENTS[key];
+  if (!win || !el) return;
+  win.maximized = !win.maximized;
+  if (win.maximized) {
+    el.style.top = '';
+    el.style.left = '';
+  }
+  focusWindow(key);
+}
+
+function closeWindow(key) {
+  const win = state.windows[key];
+  if (!win) return;
+  win.open = false;
+  win.minimized = false;
+  if (key === 'player') {
+    state.activeGame = null;
+    els.iframeStage.innerHTML = '';
+  }
+  if (key === 'json') {
+    els.formError.classList.add('hidden');
+  }
+  if (state.activeWindow === key) {
+    const fallback = Object.keys(state.windows).find(
+      (k) => k !== key && state.windows[k].open && !state.windows[k].minimized,
+    );
+    state.activeWindow = fallback || null;
+  }
+  syncWindowElements();
+}
+
+function renderTaskbar() {
+  els.taskbarWindows.innerHTML = '';
+  Object.entries(state.windows).forEach(([key, win]) => {
+    if (!win.open) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isActive = state.activeWindow === key && !win.minimized;
+    btn.className = `task-tab${isActive ? ' active' : ''}`;
+    btn.textContent = win.label;
+    btn.addEventListener('click', () => {
+      if (isActive) minimizeWindow(key);
+      else focusWindow(key);
+    });
+    els.taskbarWindows.appendChild(btn);
+  });
+}
+
+function renderDesktopAndStartMenu() {
+  const games = getAllGames();
+
+  // Desktop shortcuts for installed games
+  els.desktopGameShortcuts.innerHTML = '';
+  games.forEach((game) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'desktop-shortcut';
+    btn.title = `Launch ${game.title}`;
+
+    const glyph = document.createElement('span');
+    glyph.className = 'shortcut-glyph shortcut-glyph-game';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.textContent = game.title.slice(0, 4).toUpperCase();
+
+    const label = document.createElement('span');
+    label.className = 'shortcut-label';
+    label.textContent = game.title;
+
+    btn.appendChild(glyph);
+    btn.appendChild(label);
+    btn.addEventListener('click', () => launchGame(game));
+    els.desktopGameShortcuts.appendChild(btn);
+  });
+
+  // Start menu list
+  els.startMenuList.innerHTML = '';
+  const systemItems = [
+    { label: 'Game Library', tag: 'SYS', action: () => focusWindow('library') },
+    { label: 'JSON Registry (games.json)', tag: 'CFG', action: openJsonModal },
+  ];
+  systemItems.forEach((item) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'start-menu-item';
+    btn.setAttribute('role', 'menuitem');
+
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = item.label;
+    const tagSpan = document.createElement('span');
+    tagSpan.className = 'start-menu-tag';
+    tagSpan.textContent = item.tag;
+
+    btn.appendChild(titleSpan);
+    btn.appendChild(tagSpan);
+    btn.addEventListener('click', () => {
+      closeStartMenu();
+      item.action();
+    });
+    els.startMenuList.appendChild(btn);
+  });
+
+  games.forEach((game) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'start-menu-item';
+    btn.setAttribute('role', 'menuitem');
+
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = game.title;
+    const tagSpan = document.createElement('span');
+    tagSpan.className = 'start-menu-tag';
+    tagSpan.textContent = game.category || 'APP';
+
+    btn.appendChild(titleSpan);
+    btn.appendChild(tagSpan);
+    btn.addEventListener('click', () => {
+      closeStartMenu();
+      launchGame(game);
+    });
+    els.startMenuList.appendChild(btn);
+  });
+}
+
+function toggleStartMenu() {
+  const isOpen = !els.startMenu.classList.contains('hidden');
+  els.startMenu.classList.toggle('hidden', isOpen);
+  els.startMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+}
+
+function closeStartMenu() {
+  els.startMenu.classList.add('hidden');
+  els.startMenuBtn.setAttribute('aria-expanded', 'false');
+}
+
+function initWindowDragging() {
+  document.querySelectorAll('[data-drag-handle]').forEach((handle) => {
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      const key = handle.getAttribute('data-drag-handle');
+      const win = state.windows[key];
+      const el = WINDOW_ELEMENTS[key];
+      if (!win || !el) return;
+      focusWindow(key);
+      if (win.maximized) return;
+
+      const layerRect = els.windowsLayer.getBoundingClientRect();
+      const winRect = el.getBoundingClientRect();
+      const offsetX = e.clientX - winRect.left;
+      const offsetY = e.clientY - winRect.top;
+
+      function onMove(ev) {
+        const nextLeft = Math.max(0, Math.min(layerRect.width - 180, ev.clientX - layerRect.left - offsetX));
+        const nextTop = Math.max(0, Math.min(layerRect.height - 80, ev.clientY - layerRect.top - offsetY));
+        el.style.left = `${nextLeft}px`;
+        el.style.top = `${nextTop}px`;
+      }
+
+      function onUp() {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      }
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+  });
+
+  Object.entries(WINDOW_ELEMENTS).forEach(([key, el]) => {
+    if (!el) return;
+    el.addEventListener('pointerdown', () => {
+      if (state.activeWindow !== key) focusWindow(key);
+    });
+  });
+}
+
+/* Catalog Data & Rendering */
 async function fetchGamesCatalog() {
   els.loadingState.classList.remove('hidden');
   els.errorState.classList.add('hidden');
   els.gamesGrid.classList.add('hidden');
 
   try {
-    const res = await fetch('./games.json', { cache: 'no-store' });
+    let res = await fetch('./games.json', { cache: 'no-store' });
+    if (!res.ok) {
+      res = await fetch('/games.json', { cache: 'no-store' });
+    }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error('Invalid catalog format');
@@ -156,6 +404,7 @@ async function fetchGamesCatalog() {
     renderFeatured();
     renderCatalog();
     renderJsonPreview();
+    renderDesktopAndStartMenu();
   } catch {
     els.loadingState.classList.add('hidden');
     els.errorState.classList.remove('hidden');
@@ -164,14 +413,23 @@ async function fetchGamesCatalog() {
 
 function renderFeatured() {
   const games = getAllGames();
-  if (!games.length) return;
+  els.randomGameBtn.disabled = games.length === 0;
+  if (!games.length) {
+    els.featuredCard.classList.add('hidden');
+    return;
+  }
   const featured = games[0];
+  els.featuredCard.classList.remove('hidden');
   els.featuredTitle.textContent = featured.title;
   els.featuredMeta.textContent = `Featured · ${featured.category} · ${featured.controls || 'Keyboard'}`;
   els.featuredDesc.textContent = featured.description || '';
+  const mediaEl = els.featuredThumb.closest('.featured-media');
   if (featured.thumbnail) {
-    els.featuredThumb.src = featured.thumbnail;
+    els.featuredThumb.src = resolveThumbUrl(featured.thumbnail);
     els.featuredThumb.alt = `${featured.title} cover artwork`;
+    if (mediaEl) mediaEl.classList.remove('hidden');
+  } else if (mediaEl) {
+    mediaEl.classList.add('hidden');
   }
   els.featuredPlayBtn.onclick = () => launchGame(featured);
 }
@@ -198,7 +456,7 @@ function buildThumbnailNode(game) {
 
   if (game.thumbnail) {
     const img = document.createElement('img');
-    img.src = game.thumbnail;
+    img.src = resolveThumbUrl(game.thumbnail);
     img.alt = `${game.title} cover art`;
     img.setAttribute('referrerpolicy', 'no-referrer');
     img.loading = 'lazy';
@@ -222,13 +480,23 @@ function createFallbackThumb(title) {
 }
 
 function renderCatalog() {
+  const allGames = getAllGames();
   const filtered = getFilteredGames();
   els.gamesGrid.innerHTML = '';
 
-  const label = filtered.length === 1 ? '1 game' : `${filtered.length} games`;
+  const label = filtered.length === 1 ? '1 entry' : `${filtered.length} entries`;
   els.catalogCount.textContent = label;
 
   if (filtered.length === 0) {
+    if (allGames.length === 0) {
+      els.emptyStateMessage.textContent = 'No games registered in games.json. Add an iframe module to launch.';
+      els.addFirstGameBtn.classList.remove('hidden');
+      els.clearFiltersBtn.classList.add('hidden');
+    } else {
+      els.emptyStateMessage.textContent = 'No modules match your current search or filter.';
+      els.addFirstGameBtn.classList.add('hidden');
+      els.clearFiltersBtn.classList.remove('hidden');
+    }
     els.emptyState.classList.remove('hidden');
     return;
   }
@@ -254,7 +522,7 @@ function renderCatalog() {
 
     const desc = document.createElement('p');
     desc.className = 'card-desc';
-    desc.textContent = game.description || 'Playable iframe game loaded from games.json.';
+    desc.textContent = game.description || 'Playable iframe module loaded from games.json.';
 
     const actions = document.createElement('div');
     actions.className = 'card-actions';
@@ -262,7 +530,7 @@ function renderCatalog() {
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'btn btn-primary btn-play';
-    playBtn.textContent = 'Play Game';
+    playBtn.textContent = 'Execute';
     playBtn.addEventListener('click', () => launchGame(game));
 
     const saveBtn = document.createElement('button');
@@ -315,23 +583,20 @@ function launchGame(game) {
   if (!iframe) return;
 
   state.activeGame = game;
-  els.playerTitle.textContent = game.title;
+  state.windows.player.label = game.title;
+  els.playerTitle.textContent = `${game.title} — Runner`;
   els.playerSubtitle.textContent = `${game.category} · ${game.controls || 'Keyboard / Mouse'}`;
   els.playerDescription.textContent = game.description || '';
 
   els.iframeStage.innerHTML = '';
   els.iframeStage.appendChild(iframe);
 
-  els.heroSection.classList.add('hidden');
-  els.playerSection.classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  focusWindow('player');
 }
 
 function closePlayer() {
-  state.activeGame = null;
-  els.iframeStage.innerHTML = '';
-  els.playerSection.classList.add('hidden');
-  els.heroSection.classList.remove('hidden');
+  closeWindow('player');
+  focusWindow('library');
 }
 
 function renderJsonPreview() {
@@ -340,16 +605,52 @@ function renderJsonPreview() {
 
 function openJsonModal() {
   renderJsonPreview();
-  els.jsonModal.classList.remove('hidden');
+  focusWindow('json');
   els.gameTitleInput.focus();
 }
 
 function closeJsonModal() {
-  els.jsonModal.classList.add('hidden');
-  els.formError.classList.add('hidden');
+  closeWindow('json');
 }
 
-// Event Listeners
+function updateClock() {
+  const now = new Date();
+  els.osClock.textContent = now.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+}
+
+/* Event Listeners */
+document.querySelectorAll('[data-win-action]').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const action = btn.getAttribute('data-win-action');
+    const target = btn.getAttribute('data-win-target');
+    if (action === 'minimize') minimizeWindow(target);
+    else if (action === 'maximize') toggleMaximizeWindow(target);
+    else if (action === 'close') closeWindow(target);
+  });
+});
+
+els.shortcutLibraryBtn.addEventListener('click', () => focusWindow('library'));
+els.shortcutJsonBtn.addEventListener('click', openJsonModal);
+
+els.startMenuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  toggleStartMenu();
+});
+
+document.addEventListener('click', (e) => {
+  if (!els.startMenu.classList.contains('hidden')) {
+    if (!els.startMenu.contains(e.target) && e.target !== els.startMenuBtn) {
+      closeStartMenu();
+    }
+  }
+});
+
 els.searchInput.addEventListener('input', (e) => {
   state.search = e.target.value;
   renderCatalog();
@@ -365,14 +666,15 @@ els.navCategoryLinks.forEach((link) => {
   link.addEventListener('click', () => {
     const cat = link.getAttribute('data-nav-category');
     if (cat) {
-      closePlayer();
+      focusWindow('library');
       setCategory(cat);
     }
   });
 });
 
-els.brandLink.addEventListener('click', () => {
-  closePlayer();
+els.brandLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  focusWindow('library');
   setCategory('All');
 });
 
@@ -407,11 +709,8 @@ els.clearFiltersBtn.addEventListener('click', () => {
 
 els.openJsonBtn.addEventListener('click', openJsonModal);
 els.footerJsonBtn.addEventListener('click', openJsonModal);
+els.addFirstGameBtn.addEventListener('click', openJsonModal);
 els.closeJsonBtn.addEventListener('click', closeJsonModal);
-
-els.jsonModal.addEventListener('click', (e) => {
-  if (e.target === els.jsonModal) closeJsonModal();
-});
 
 els.addGameForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -450,15 +749,19 @@ els.addGameForm.addEventListener('submit', (e) => {
   localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(state.customGames));
 
   els.addGameForm.reset();
+  renderFeatured();
   renderCatalog();
   renderJsonPreview();
+  renderDesktopAndStartMenu();
 });
 
 els.resetCustomBtn.addEventListener('click', () => {
   state.customGames = [];
   localStorage.removeItem(CUSTOM_STORAGE_KEY);
+  renderFeatured();
   renderCatalog();
   renderJsonPreview();
+  renderDesktopAndStartMenu();
 });
 
 els.copyJsonBtn.addEventListener('click', async () => {
@@ -484,16 +787,29 @@ els.downloadJsonBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !els.jsonModal.classList.contains('hidden')) {
-    closeJsonModal();
-  } else if (e.key === '/' && document.activeElement !== els.searchInput && els.jsonModal.classList.contains('hidden')) {
-    if (!els.heroSection.classList.contains('hidden')) {
-      e.preventDefault();
-      els.searchInput.focus();
+  if (e.key === 'Escape') {
+    if (!els.startMenu.classList.contains('hidden')) {
+      closeStartMenu();
+    } else if (state.windows.json.open && !state.windows.json.minimized) {
+      closeJsonModal();
     }
+  } else if (
+    e.key === '/' &&
+    document.activeElement?.tagName !== 'INPUT' &&
+    document.activeElement?.tagName !== 'TEXTAREA' &&
+    state.windows.library.open &&
+    !state.windows.library.minimized
+  ) {
+    e.preventDefault();
+    focusWindow('library');
+    els.searchInput.focus();
   }
 });
 
-// Initialize
+/* Initialize OS */
 loadLocalPrefs();
+initWindowDragging();
+syncWindowElements();
+updateClock();
+setInterval(updateClock, 1000);
 fetchGamesCatalog();

@@ -1,62 +1,52 @@
 [
   {
-    "id": "grid-snake",
-    "title": "Grid Snake",
+    "id": "tapshot",
+    "title": "TapShot",
     "category": "Arcade",
-    "controls": "Arrow keys or WASD",
+    "controls": "Mouse / Touch",
     "mode": "Single Player",
-    "description": "Guide the segmented serpent across the grid, collect energy nodes to grow, and survive rising speeds.",
-    "thumbnail": "./src/assets/images/thumb_grid_snake_1796350926208.jpg",
-    "iframe": "<iframe src=\"./games/snake.html\" title=\"Grid Snake\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "description": "Aim and shoot with precision timing in TapShot.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://item-cdn.y8.com/lee/html5/tapshot-y8/2026-10-06-213908-5d1203c6e711/index.html?key=13959911&amp;ratio_tolerant=true&amp;value=286083\" src=\"https://item-cdn.y8.com/lee/html5/tapshot-y8/2026-10-06-213908-5d1203c6e711/index.html?key=13959911&amp;ratio_tolerant=true&amp;value=286083\"></iframe>"
   },
   {
-    "id": "2048-fuse",
-    "title": "2048 Fuse",
-    "category": "Puzzle",
-    "controls": "Arrow keys, WASD, or swipe",
-    "mode": "Logic",
-    "description": "Slide matching numbered tiles together to double their value and build up to the 2048 tile before the board locks.",
-    "thumbnail": "./src/assets/images/thumb_tile_fuse_1796350926767.jpg",
-    "iframe": "<iframe src=\"./games/2048.html\" title=\"2048 Fuse\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
-  },
-  {
-    "id": "brick-breaker",
-    "title": "Brick Breaker",
-    "category": "Arcade",
-    "controls": "Mouse, A/D, or Left/Right arrows",
-    "mode": "Reflex",
-    "description": "Deflect the energy sphere off your paddle, chain multi-brick combos, and clear every ceramic wall across levels.",
-    "thumbnail": "./src/assets/images/thumb_brick_breaker_1796350926616.jpg",
-    "iframe": "<iframe src=\"./games/breakout.html\" title=\"Brick Breaker\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
-  },
-  {
-    "id": "minesweep-64",
-    "title": "Minesweep 64",
-    "category": "Strategy",
-    "controls": "Left click reveal, Right click flag",
-    "mode": "Classic",
-    "description": "Deduce hidden hazard cells from adjacent number clues, place tactical flags, and sweep the entire board.",
-    "thumbnail": "./src/assets/images/thumb_minesweep_tactical_1796350927820.jpg",
-    "iframe": "<iframe src=\"./games/minesweeper.html\" title=\"Minesweep 64\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
-  },
-  {
-    "id": "block-stack",
-    "title": "Block Stack",
-    "category": "Puzzle",
-    "controls": "Arrows move/rotate, Space hard drop",
-    "mode": "Endurance",
-    "description": "Rotate and place falling polyomino blocks onto the matrix, clear full rows for multipliers, and manage the pace.",
-    "thumbnail": "./src/assets/images/thumb_block_stack_1796350926909.jpg",
-    "iframe": "<iframe src=\"./games/block-stack.html\" title=\"Block Stack\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
-  },
-  {
-    "id": "asteroid-drift",
-    "title": "Asteroid Drift",
+    "id": "fortzone-battle-royale",
+    "title": "Fortzone Battle Royale",
     "category": "Action",
-    "controls": "WASD/Arrows steer, Space fire",
-    "mode": "Wave Survival",
-    "description": "Pilot an agile starfighter through drifting asteroid fields, shatter incoming rocks, and survive escalating waves.",
-    "thumbnail": "./src/assets/images/thumb_asteroid_drift_1796350928872.jpg",
-    "iframe": "<iframe src=\"./games/asteroid-drift.html\" title=\"Asteroid Drift\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen></iframe>"
+    "controls": "WASD, Mouse, Space",
+    "mode": "Battle Royale",
+    "description": "Drop into the arena, gather gear, build cover, and outlast rival players in Fortzone Battle Royale.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"960\" height=\"540\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://storage.y8.com/y8-studio/unity_webgl/MirraGames/fortzone_battle_royale/?key=y8&amp;value=default\" src=\"https://storage.y8.com/y8-studio/unity_webgl/MirraGames/fortzone_battle_royale/?key=y8&amp;value=default\"></iframe>"
+  },
+  {
+    "id": "low-poly-hoops",
+    "title": "Low Poly Hoops",
+    "category": "Arcade",
+    "controls": "Mouse / Touch",
+    "mode": "Sports Arcade",
+    "description": "Sink clean shots and chain arcade basketball streaks in Low Poly Hoops.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://item-cdn.y8.com/Will-8dc203/html5/y8/2026-10-01-005447-7821427a7d8e/index.html?key=13966749&amp;ratio_tolerant=true&amp;value=284759\" src=\"https://item-cdn.y8.com/Will-8dc203/html5/y8/2026-10-01-005447-7821427a7d8e/index.html?key=13966749&amp;ratio_tolerant=true&amp;value=284759\"></iframe>"
+  },
+  {
+    "id": "kick-squad-soccer-football",
+    "title": "Kick Squad Soccer Football",
+    "category": "Action",
+    "controls": "WASD / Arrows, Space",
+    "mode": "Sports Action",
+    "description": "Control your squad, pass across the pitch, and score goals in Kick Squad Soccer Football.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://item-cdn.y8.com/flystudiosgames/html5/fiva26_y8_build_207/2026-12-01-132428-e9b78b35676a/index.html?key=13894173&amp;ratio_tolerant=true&amp;value=280771\" src=\"https://item-cdn.y8.com/flystudiosgames/html5/fiva26_y8_build_207/2026-12-01-132428-e9b78b35676a/index.html?key=13894173&amp;ratio_tolerant=true&amp;value=280771\"></iframe>"
+  },
+  {
+    "id": "dashot-io",
+    "title": "Dashot.io",
+    "category": "Action",
+    "controls": "WASD, Mouse",
+    "mode": "Arena Shooter",
+    "description": "Dash, dodge, and battle rivals across fast-paced arenas in Dashot.io.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"item-direct-container\" class=\"item-direct-container resizable\" width=\"1360\" height=\"720\" allow=\"autoplay\" allowfullscreen=\"\" frameborder=\"0\" scrolling=\"yes\" data-src=\"https://item-cdn.y8.com/lee/html5/dashot-y8-v2/2026-11-04-202806-ac172520a4dc/index.html?key=13959911&amp;ratio_tolerant=true&amp;value=286049\" src=\"https://item-cdn.y8.com/lee/html5/dashot-y8-v2/2026-11-04-202806-ac172520a4dc/index.html?key=13959911&amp;ratio_tolerant=true&amp;value=286049\"></iframe>"
   }
 ]

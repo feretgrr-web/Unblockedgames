@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArcadeVault — Unblocked Browser Games</title>
+    <title>CyberVault OS — Unblocked Browser Games</title>
     <meta
       name="description"
-      content="An unblocked browser games portal built with HTML, CSS, and JavaScript, storing each playable game as an iframe in a JSON catalog."
+      content="Cyberpunk OS desktop interface for launching unblocked browser games stored as iframes in games.json."
     />
-    <meta property="og:title" content="ArcadeVault — Unblocked Browser Games" />
+    <meta property="og:title" content="CyberVault OS — Unblocked Browser Games" />
     <meta
       property="og:description"
-      content="An unblocked browser games portal built with HTML, CSS, and JavaScript, storing each playable game as an iframe in a JSON catalog."
+      content="Cyberpunk OS desktop interface for launching unblocked browser games stored as iframes in games.json."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -28,38 +28,160 @@
         );
       }
     </script>
-    <link rel="stylesheet" href="./src/styles.css" />
+    <style>
+      .hidden {
+        display: none !important;
+      }
+    </style>
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="#catalog" class="brand" id="brandLink">ArcadeVault</a>
+    <div class="cyber-backdrop" aria-hidden="true"></div>
 
-        <nav class="main-nav" aria-label="Primary navigation">
-          <a href="#catalog" class="nav-link" data-nav-category="All">All Games</a>
-          <a href="#catalog" class="nav-link" data-nav-category="Arcade">Arcade</a>
-          <a href="#catalog" class="nav-link" data-nav-category="Puzzle">Puzzle</a>
-          <button type="button" class="nav-link nav-btn" id="openJsonBtn">Manage JSON</button>
+    <!-- Top OS Shell Bar -->
+    <header class="os-topbar">
+      <div class="topbar-inner">
+        <a href="#catalog" class="brand" id="brandLink">CyberVault OS</a>
+
+        <nav class="main-nav" aria-label="Workspace navigation">
+          <button type="button" class="nav-link nav-btn active" data-nav-category="All">All Apps</button>
+          <button type="button" class="nav-link nav-btn" data-nav-category="Arcade">Arcade</button>
+          <button type="button" class="nav-link nav-btn" data-nav-category="Puzzle">Puzzle</button>
+          <button type="button" class="nav-link nav-btn" id="openJsonBtn">JSON Registry</button>
         </nav>
 
         <div class="header-action">
-          <button type="button" class="btn btn-primary" id="randomGameBtn">Play Random</button>
+          <button type="button" class="btn btn-primary" id="randomGameBtn">Launch Random</button>
         </div>
       </div>
     </header>
 
-    <main class="main-content">
-      <!-- Active Game Theater Stage (shown when playing a game) -->
-      <section id="playerSection" class="player-section hidden" aria-live="polite">
-        <div class="container">
-          <div class="player-bar">
-            <div class="player-meta">
-              <button type="button" class="btn btn-ghost" id="backToCatalogBtn">Back to Catalog</button>
-              <div class="player-title-group">
-                <h1 id="playerTitle" class="player-title">Game Title</h1>
-                <p id="playerSubtitle" class="meta-line">Arcade · Keyboard</p>
+    <!-- Desktop Workspace -->
+    <main class="os-desktop" id="desktopWorkspace">
+      <!-- Desktop Shortcut Rail -->
+      <aside class="desktop-icons" aria-label="Desktop shortcuts">
+        <button type="button" class="desktop-shortcut" id="shortcutLibraryBtn">
+          <span class="shortcut-glyph" aria-hidden="true">LIB</span>
+          <span class="shortcut-label">Game Library</span>
+        </button>
+        <button type="button" class="desktop-shortcut" id="shortcutJsonBtn">
+          <span class="shortcut-glyph" aria-hidden="true">JSON</span>
+          <span class="shortcut-label">games.json</span>
+        </button>
+        <div id="desktopGameShortcuts" class="desktop-game-shortcuts"></div>
+      </aside>
+
+      <!-- Window Layer -->
+      <div class="windows-layer" id="windowsLayer">
+        <!-- Window 1: Game Library -->
+        <section
+          id="libraryWindow"
+          class="os-window os-window-library active-window"
+          data-window="library"
+          aria-labelledby="libraryWinTitle"
+        >
+          <div class="window-titlebar" data-drag-handle="library">
+            <div class="window-title-group">
+              <span class="window-badge">SYS</span>
+              <h1 id="libraryWinTitle" class="window-title">Game Library — games.json</h1>
+            </div>
+            <div class="window-controls">
+              <button type="button" class="win-ctrl" data-win-action="minimize" data-win-target="library" aria-label="Minimize Game Library">_</button>
+              <button type="button" class="win-ctrl" data-win-action="maximize" data-win-target="library" aria-label="Maximize Game Library">□</button>
+              <button type="button" class="win-ctrl win-ctrl-close" data-win-action="close" data-win-target="library" aria-label="Close Game Library">×</button>
+            </div>
+          </div>
+
+          <div class="window-content">
+            <!-- Hero / Command Header inside Library Window -->
+            <div class="library-banner">
+              <div class="banner-copy">
+                <h2 class="hero-headline">Arcade Deck &amp; Iframe Launcher</h2>
+                <p class="hero-sub">
+                  Execute browser games directly from <code>games.json</code> inside sandboxed OS runner windows.
+                </p>
+              </div>
+              <div class="banner-search">
+                <label for="searchInput" class="sr-only">Search games</label>
+                <input
+                  id="searchInput"
+                  class="search-input"
+                  type="search"
+                  placeholder="Filter modules by title or controls... (/)"
+                  autocomplete="off"
+                />
               </div>
             </div>
+
+            <!-- Featured Spotlight Card -->
+            <article id="featuredCard" class="featured-card hidden" aria-label="Featured game">
+              <div class="featured-media">
+                <img
+                  id="featuredThumb"
+                  src=""
+                  alt=""
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="featured-body">
+                <p id="featuredMeta" class="meta-line"></p>
+                <h3 id="featuredTitle" class="featured-title"></h3>
+                <p id="featuredDesc" class="featured-desc"></p>
+                <button type="button" class="btn btn-primary" id="featuredPlayBtn">Execute Module</button>
+              </div>
+            </article>
+
+            <!-- Category Toolbar -->
+            <div class="catalog-toolbar" id="catalog">
+              <div id="categoryTabs" class="filter-tabs" role="tablist" aria-label="Game categories">
+                <button type="button" class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
+                <button type="button" class="tab-btn" data-category="Arcade" role="tab" aria-selected="false">Arcade</button>
+                <button type="button" class="tab-btn" data-category="Puzzle" role="tab" aria-selected="false">Puzzle</button>
+                <button type="button" class="tab-btn" data-category="Strategy" role="tab" aria-selected="false">Strategy</button>
+                <button type="button" class="tab-btn" data-category="Action" role="tab" aria-selected="false">Action</button>
+                <button type="button" class="tab-btn" data-category="Saved" role="tab" aria-selected="false">Saved</button>
+              </div>
+              <p id="catalogCount" class="catalog-count">0 entries</p>
+            </div>
+
+            <div id="loadingState" class="state-box">Mounting games.json...</div>
+            <div id="errorState" class="state-box hidden">
+              <p>Could not load <code>games.json</code>.</p>
+              <button type="button" class="btn btn-secondary" id="retryLoadBtn">Retry</button>
+            </div>
+            <div id="emptyState" class="state-box hidden">
+              <p id="emptyStateMessage">No games registered in games.json.</p>
+              <div class="state-actions">
+                <button type="button" class="btn btn-primary" id="addFirstGameBtn">Add Game</button>
+                <button type="button" class="btn btn-secondary hidden" id="clearFiltersBtn">Reset Filters</button>
+              </div>
+            </div>
+
+            <div id="gamesGrid" class="games-grid"></div>
+          </div>
+        </section>
+
+        <!-- Window 2: Active Game Runner -->
+        <section
+          id="playerSection"
+          class="os-window os-window-player hidden"
+          data-window="player"
+          aria-live="polite"
+          aria-labelledby="playerTitle"
+        >
+          <div class="window-titlebar" data-drag-handle="player">
+            <div class="window-title-group">
+              <span class="window-badge window-badge-magenta">RUN</span>
+              <h2 id="playerTitle" class="window-title">Game Runner</h2>
+            </div>
+            <div class="window-controls">
+              <button type="button" class="win-ctrl" data-win-action="minimize" data-win-target="player" aria-label="Minimize Game Runner">_</button>
+              <button type="button" class="win-ctrl" data-win-action="maximize" data-win-target="player" aria-label="Maximize Game Runner">□</button>
+              <button type="button" class="win-ctrl win-ctrl-close" id="backToCatalogBtn" aria-label="Close Game Runner">×</button>
+            </div>
+          </div>
+
+          <div class="player-toolbar">
+            <p id="playerSubtitle" class="meta-line">Arcade · Keyboard</p>
             <div class="player-controls">
               <button type="button" class="btn btn-secondary" id="reloadGameBtn">Reload</button>
               <button type="button" class="btn btn-primary" id="fullscreenBtn">Fullscreen</button>
@@ -71,158 +193,106 @@
           <div class="player-footer-info">
             <p id="playerDescription" class="player-desc"></p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Hero & Featured Spotlight -->
-      <section id="heroSection" class="hero-section">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <h1 class="hero-headline">Instant Browser Games, Zero Blocks</h1>
-            <p class="hero-sub">
-              A lightweight HTML, CSS, and JavaScript arcade directory. Every title loads directly from an iframe definition stored in <code>games.json</code>.
-            </p>
-            <div class="hero-search-row">
-              <label for="searchInput" class="sr-only">Search games</label>
-              <input
-                id="searchInput"
-                class="search-input"
-                type="search"
-                placeholder="Search games by title or controls..."
-                autocomplete="off"
-              />
+        <!-- Window 3: JSON Registry Editor -->
+        <section
+          id="jsonModal"
+          class="os-window os-window-json hidden"
+          data-window="json"
+          role="dialog"
+          aria-labelledby="jsonModalTitle"
+        >
+          <div class="window-titlebar" data-drag-handle="json">
+            <div class="window-title-group">
+              <span class="window-badge window-badge-amber">CFG</span>
+              <h2 id="jsonModalTitle" class="window-title">JSON Registry — games.json</h2>
+            </div>
+            <div class="window-controls">
+              <button type="button" class="win-ctrl" data-win-action="minimize" data-win-target="json" aria-label="Minimize JSON Registry">_</button>
+              <button type="button" class="win-ctrl" data-win-action="maximize" data-win-target="json" aria-label="Maximize JSON Registry">□</button>
+              <button type="button" class="win-ctrl win-ctrl-close" id="closeJsonBtn" aria-label="Close JSON Registry">×</button>
             </div>
           </div>
 
-          <article id="featuredCard" class="featured-card" aria-label="Featured game">
-            <div class="featured-media">
-              <img
-                id="featuredThumb"
-                src="./src/assets/images/thumb_grid_snake_1796350926208.jpg"
-                alt="Featured game cover"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-            <div class="featured-body">
-              <p id="featuredMeta" class="meta-line">Featured · Arcade · Arrow keys or WASD</p>
-              <h2 id="featuredTitle" class="featured-title">Grid Snake</h2>
-              <p id="featuredDesc" class="featured-desc">
-                Guide the segmented serpent across the grid, collect energy nodes to grow, and survive rising speeds.
-              </p>
-              <button type="button" class="btn btn-primary" id="featuredPlayBtn">Launch Game</button>
-            </div>
-          </article>
-        </div>
-      </section>
+          <div class="window-content">
+            <form id="addGameForm" class="add-form">
+              <h3 class="section-subtitle">Register Iframe Module</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="gameTitleInput">Game Title</label>
+                  <input id="gameTitleInput" type="text" required placeholder="e.g. TapShot" />
+                </div>
+                <div class="field">
+                  <label for="gameCategoryInput">Category</label>
+                  <select id="gameCategoryInput">
+                    <option value="Arcade">Arcade</option>
+                    <option value="Puzzle">Puzzle</option>
+                    <option value="Strategy">Strategy</option>
+                    <option value="Action">Action</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="gameControlsInput">Controls</label>
+                  <input id="gameControlsInput" type="text" placeholder="e.g. Mouse / Touch" />
+                </div>
+                <div class="field">
+                  <label for="gameDescInput">Short Description</label>
+                  <input id="gameDescInput" type="text" placeholder="Brief summary of the game" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="gameIframeInput">Iframe HTML or Embed URL</label>
+                <textarea
+                  id="gameIframeInput"
+                  rows="2"
+                  required
+                  placeholder='<iframe src="https://example.com/game" title="My Game" allowfullscreen></iframe>'
+                ></textarea>
+              </div>
+              <p id="formError" class="form-error hidden"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add to Catalog</button>
+                <button type="button" class="btn btn-secondary" id="resetCustomBtn">Clear Custom Games</button>
+              </div>
+            </form>
 
-      <!-- Catalog Section -->
-      <section id="catalog" class="catalog-section">
-        <div class="container">
-          <div class="catalog-toolbar">
-            <div id="categoryTabs" class="filter-tabs" role="tablist" aria-label="Game categories">
-              <button type="button" class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
-              <button type="button" class="tab-btn" data-category="Arcade" role="tab" aria-selected="false">Arcade</button>
-              <button type="button" class="tab-btn" data-category="Puzzle" role="tab" aria-selected="false">Puzzle</button>
-              <button type="button" class="tab-btn" data-category="Strategy" role="tab" aria-selected="false">Strategy</button>
-              <button type="button" class="tab-btn" data-category="Action" role="tab" aria-selected="false">Action</button>
-              <button type="button" class="tab-btn" data-category="Saved" role="tab" aria-selected="false">Saved</button>
+            <div class="json-preview-wrap">
+              <div class="json-preview-header">
+                <h3 class="section-subtitle">Active games.json Buffer</h3>
+                <div class="json-actions">
+                  <button type="button" class="btn btn-secondary" id="copyJsonBtn">Copy JSON</button>
+                  <button type="button" class="btn btn-secondary" id="downloadJsonBtn">Download games.json</button>
+                </div>
+              </div>
+              <pre id="jsonPreview" class="json-pre"></pre>
             </div>
-            <p id="catalogCount" class="catalog-count">6 games</p>
           </div>
-
-          <div id="loadingState" class="state-box">Loading games catalog...</div>
-          <div id="errorState" class="state-box hidden">
-            <p>Could not load <code>games.json</code>.</p>
-            <button type="button" class="btn btn-secondary" id="retryLoadBtn">Retry</button>
-          </div>
-          <div id="emptyState" class="state-box hidden">
-            <p>No games match your current search or filter.</p>
-            <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Reset Filters</button>
-          </div>
-
-          <div id="gamesGrid" class="games-grid"></div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span class="footer-brand">ArcadeVault</span>
-        <div class="footer-links">
-          <a href="#catalog" class="footer-link">Game Catalog</a>
-          <button type="button" class="footer-link footer-btn" id="footerJsonBtn">games.json</button>
-          <a href="#" class="footer-link">Back to Top</a>
-        </div>
+    <!-- Start Menu Drawer -->
+    <div id="startMenu" class="start-menu hidden" role="menu" aria-label="Application launcher">
+      <div class="start-menu-header">CyberVault OS Launcher</div>
+      <div class="start-menu-list" id="startMenuList"></div>
+    </div>
+
+    <!-- Bottom OS Taskbar -->
+    <footer class="os-taskbar">
+      <div class="taskbar-left">
+        <button type="button" class="start-btn" id="startMenuBtn" aria-expanded="false" aria-controls="startMenu">
+          Start
+        </button>
+        <div class="taskbar-windows" id="taskbarWindows" aria-label="Open windows"></div>
+      </div>
+
+      <div class="taskbar-right">
+        <button type="button" class="taskbar-action-link" id="footerJsonBtn">games.json</button>
+        <time id="osClock" class="os-clock" aria-label="System clock">00:00:00</time>
       </div>
     </footer>
 
-    <!-- Manage JSON & Add Custom Iframe Modal -->
-    <div id="jsonModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
-      <div class="modal-panel">
-        <div class="modal-header">
-          <div>
-            <h2 id="jsonModalTitle" class="modal-title">JSON Iframe Catalog</h2>
-            <p class="meta-line">Add custom iframe entries or inspect the active games.json array</p>
-          </div>
-          <button type="button" class="btn btn-ghost" id="closeJsonBtn" aria-label="Close modal">Close</button>
-        </div>
-
-        <div class="modal-body">
-          <form id="addGameForm" class="add-form">
-            <h3 class="section-subtitle">Add Game Entry</h3>
-            <div class="form-grid">
-              <div class="field">
-                <label for="gameTitleInput">Game Title</label>
-                <input id="gameTitleInput" type="text" required placeholder="e.g. Classic Pong" />
-              </div>
-              <div class="field">
-                <label for="gameCategoryInput">Category</label>
-                <select id="gameCategoryInput">
-                  <option value="Arcade">Arcade</option>
-                  <option value="Puzzle">Puzzle</option>
-                  <option value="Strategy">Strategy</option>
-                  <option value="Action">Action</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="gameControlsInput">Controls</label>
-                <input id="gameControlsInput" type="text" placeholder="e.g. Arrow keys" />
-              </div>
-              <div class="field">
-                <label for="gameDescInput">Short Description</label>
-                <input id="gameDescInput" type="text" placeholder="Brief summary of the game" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="gameIframeInput">Iframe HTML or Embed URL</label>
-              <textarea
-                id="gameIframeInput"
-                rows="2"
-                required
-                placeholder='<iframe src="/games/snake.html" title="My Game" allowfullscreen></iframe>'
-              ></textarea>
-            </div>
-            <p id="formError" class="form-error hidden"></p>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Add to Catalog</button>
-              <button type="button" class="btn btn-secondary" id="resetCustomBtn">Clear Custom Games</button>
-            </div>
-          </form>
-
-          <div class="json-preview-wrap">
-            <div class="json-preview-header">
-              <h3 class="section-subtitle">Active games.json Data</h3>
-              <div class="json-actions">
-                <button type="button" class="btn btn-secondary" id="copyJsonBtn">Copy JSON</button>
-                <button type="button" class="btn btn-secondary" id="downloadJsonBtn">Download games.json</button>
-              </div>
-            </div>
-            <pre id="jsonPreview" class="json-pre"></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
