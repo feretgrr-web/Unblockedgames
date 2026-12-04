@@ -1,0 +1,8 @@
+{
+  "name": "ArcadeVault",
+  "description": "An unblocked browser games portal built with HTML, CSS, and JavaScript, storing each playable game as an iframe in a JSON catalog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
